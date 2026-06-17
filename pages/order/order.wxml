@@ -1,0 +1,154 @@
+<!-- pages/order/order.wxml - 点菜页 -->
+<view class="order-page">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">我的私房菜</text>
+    <view class="cart-btn" bindtap="showCart">
+      <text class="cart-icon">🛒</text>
+      <view class="cart-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+    </view>
+  </view>
+
+  <!-- 分类标签 -->
+  <scroll-view class="category-scroll" scroll-x enable-flex>
+    <view
+      class="category-tab {{currentCategory === item.key ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="switchCategory"
+    >
+      <text class="category-icon">{{item.icon}}</text>
+      <text class="category-name">{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <text class="search-icon">🔍</text>
+    <input
+      class="search-input"
+      placeholder="搜索菜名或食材..."
+      value="{{searchText}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+    />
+  </view>
+
+  <!-- 菜品列表 -->
+  <view class="menu-grid" wx:if="{{displayRecipes.length > 0}}">
+    <view
+      class="menu-item"
+      wx:for="{{displayRecipes}}"
+      wx:key="id"
+      bindtap="showDetail"
+      data-id="{{item.id}}"
+    >
+      <!-- 图片 -->
+      <view class="image-wrapper">
+        <image
+          class="menu-image"
+          wx:if="{{item.displayImage}}"
+          src="{{item.displayImage}}"
+          mode="aspectFill"
+          lazy-load
+        />
+        <view class="card-placeholder" wx:else>
+          <text class="placeholder-emoji">🍽️</text>
+        </view>
+        <view class="fav-icon" wx:if="{{item.favorite}}" catchtap="toggleFavorite" data-id="{{item.id}}">❤️</view>
+        <view class="mastered-badge" wx:if="{{item.isMastered}}">拿手菜</view>
+      </view>
+
+      <!-- 信息 -->
+      <view class="menu-body">
+        <view class="menu-actions">
+          <view class="fav-btn" catchtap="toggleFavorite" data-id="{{item.id}}">
+            <text>{{item.favorite ? '❤️' : '🤍'}}</text>
+          </view>
+          <view class="cart-add-btn" catchtap="addToCart" data-id="{{item.id}}">
+            <text>🛒+</text>
+          </view>
+        </view>
+        <text class="menu-name" catchtap="showDetail" data-id="{{item.id}}">{{item.name}}</text>
+        <view class="menu-meta">
+          <text class="menu-category">{{item.category}}</text>
+          <text class="menu-count {{item.isMastered ? 'mastered' : ''}}">{{item.completedCount || item.cookedCount || 0}}次</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{displayRecipes.length === 0 && !loading}}">
+    <text class="icon">🍽️</text>
+    <text class="text">还没有菜品呢~</text>
+  </view>
+
+  <!-- 骨架屏 -->
+  <view class="menu-grid" wx:if="{{loading}}">
+    <view class="menu-item skeleton-item" wx:for="{{6}}" wx:key="*this">
+      <view class="skeleton" style="width:100%;height:280rpx;border-radius:20rpx 20rpx 0 0;"></view>
+      <view style="padding:20rpx;">
+        <view class="skeleton" style="width:70%;height:28rpx;margin-bottom:12rpx;"></view>
+        <view class="skeleton" style="width:50%;height:22rpx;"></view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 购物车弹窗 -->
+<view class="cart-overlay" wx:if="{{showCartPanel}}" bindtap="hideCart">
+  <view class="cart-panel" catchtap="">
+    <view class="cart-header">
+      <text class="cart-title">🛒 购物车</text>
+      <view class="cart-close" bindtap="hideCart">✕</view>
+    </view>
+
+    <scroll-view class="cart-list" scroll-y>
+      <view class="empty-state" wx:if="{{cartItems.length === 0}}">
+        <text class="icon">🛒</text>
+        <text class="text">购物车是空的~</text>
+      </view>
+      <view class="cart-item" wx:for="{{cartItems}}" wx:key="recipeId">
+        <image class="cart-item-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="cart-item-info">
+          <text class="cart-item-name">{{item.name}}</text>
+          <text class="cart-item-qty">×{{item.quantity}}</text>
+        </view>
+        <view class="cart-item-ctrl">
+          <view class="qty-btn" bindtap="updateQty" data-id="{{item.recipeId}}" data-qty="{{item.quantity - 1}}">-</view>
+          <text class="qty-num">{{item.quantity}}</text>
+          <view class="qty-btn" bindtap="updateQty" data-id="{{item.recipeId}}" data-qty="{{item.quantity + 1}}">+</view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="cart-footer">
+      <text class="cart-total">{{cartTotalItems}}道菜</text>
+      <view class="btn-primary checkout-btn {{cartItems.length === 0 ? 'disabled' : ''}}" bindtap="checkout">确认下单</view>
+    </view>
+  </view>
+</view>
+
+<!-- 下单确认弹窗 -->
+<view class="confirm-overlay" wx:if="{{showConfirm}}" bindtap="hideConfirm">
+  <view class="confirm-panel" catchtap="">
+    <view class="confirm-close" bindtap="hideConfirm">✕</view>
+    <view class="confirm-emoji">❤️</view>
+    <text class="confirm-title">点菜成功！</text>
+    <view class="confirm-items">
+      <view class="confirm-item" wx:for="{{confirmItems}}" wx:key="recipeId">
+        <image class="confirm-item-img" src="{{item.image}}" mode="aspectFill" />
+        <text class="confirm-item-name">{{item.name}}</text>
+        <text class="confirm-item-qty">×{{item.quantity}}</text>
+      </view>
+    </view>
+    <text class="confirm-message">宝贝，我都会用心做好！</text>
+    <text class="confirm-count">共{{cartTotalItems}}道菜</text>
+    <view class="btn-primary confirm-submit" bindtap="submitOrder">确认下单</view>
+  </view>
+</view>
+
+<!-- Toast -->
+<view class="toast" wx:if="{{toastVisible}}">{{toastMsg}}</view>

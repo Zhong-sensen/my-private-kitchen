@@ -1,0 +1,152 @@
+<!-- pages/recipe-book/recipe-book.wxml - 菜谱书页（与原版一致） -->
+<view class="book-page">
+  <!-- 标题 -->
+  <view class="manage-header">
+    <text class="header-title">我的菜谱</text>
+    <text class="header-sub">记录每一道菜的成长</text>
+  </view>
+
+  <!-- 今日菜单 -->
+  <view class="section">
+    <text class="section-title">📋 今日菜单</text>
+    <view wx:if="{{todayMenuItems.length > 0}}">
+      <view class="today-item" wx:for="{{todayMenuItems}}" wx:key="recipeId">
+        <image class="today-img" src="{{item.displayImage}}" mode="aspectFill" wx:if="{{item.displayImage}}" />
+        <view class="today-placeholder" wx:else>🍽️</view>
+        <view class="today-info">
+          <text class="today-name">{{item.name}}</text>
+          <text class="today-qty">×{{item.quantity}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-hint" wx:else>
+      <text>今天还没有点菜哦~</text>
+    </view>
+  </view>
+
+  <!-- 搜索菜谱 -->
+  <view class="section">
+    <text class="section-title">🔍 搜索菜谱</text>
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索菜谱..."
+        value="{{searchText}}"
+        bindinput="onSearchInput"
+      />
+    </view>
+    <!-- 搜索结果 -->
+    <view class="search-results" wx:if="{{searchText && filteredRecipes.length > 0}}">
+      <view
+        class="result-item"
+        wx:for="{{filteredRecipes}}"
+        wx:key="id"
+        bindtap="showDetail"
+        data-id="{{item.id}}"
+      >
+        <image class="result-thumb" src="{{item.displayImage}}" mode="aspectFill" wx:if="{{item.displayImage}}" />
+        <view class="result-placeholder" wx:else>🍽️</view>
+        <view class="result-info">
+          <text class="result-name">{{item.name}}</text>
+          <text class="result-meta">{{item.category}} · {{item.difficulty}} · 做了{{item.completedCount || item.cookedCount || 0}}次</text>
+        </view>
+        <view class="result-actions">
+          <view class="action-btn" catchtap="toggleFavorite" data-id="{{item.id}}">
+            <text>{{item.favorite ? '❤️' : '🤍'}}</text>
+          </view>
+          <view class="action-btn" catchtap="quickCook" data-id="{{item.id}}">
+            <text>🍳</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-hint" wx:if="{{searchText && filteredRecipes.length === 0}}">
+      <text>没有找到相关菜谱~</text>
+    </view>
+  </view>
+
+  <!-- 点单记录 -->
+  <view class="section">
+    <text class="section-title">📝 点单记录</text>
+    <view wx:if="{{orderHistory.length > 0}}">
+      <view class="order-day-group" wx:for="{{orderHistory}}" wx:key="date">
+        <view class="day-header" bindtap="toggleDay" data-date="{{item.date}}">
+          <view class="day-info">
+            <text class="day-date">{{item.date}}</text>
+            <text class="day-count">{{item.orders.length}}单</text>
+          </view>
+          <view class="day-right">
+            <text class="day-total">¥{{item.total}}</text>
+            <text class="day-arrow {{item.expanded ? 'expanded' : ''}}">▼</text>
+          </view>
+        </view>
+        <view class="day-orders" wx:if="{{item.expanded}}">
+          <view class="order-card" wx:for="{{item.orders}}" wx:for-item="order" wx:key="id">
+            <view class="order-header">
+              <text class="order-time">{{order.time}}</text>
+              <text class="order-status {{order.status}}">{{order.status === 'pending' ? '待完成' : '已完成'}}</text>
+            </view>
+            <view class="order-items">
+              <view class="order-row" wx:for="{{order.items}}" wx:for-item="oi" wx:key="name">
+                <text>{{oi.name}} ×{{oi.quantity}}</text>
+                <text class="order-subtotal">¥{{oi.subtotal}}</text>
+              </view>
+            </view>
+            <view class="order-total-row">
+              <text>合计：</text>
+              <text class="order-total-price">¥{{order.total}}</text>
+            </view>
+            <view class="order-actions">
+              <view class="order-action-btn" wx:if="{{order.status === 'pending'}}" catchtap="markCompleted" data-id="{{order.id + ''}}">标记完成</view>
+              <view class="order-action-btn" wx:if="{{order.status === 'completed' && !order.feedback}}" catchtap="showFeedback" data-id="{{order.id + ''}}">评价</view>
+              <view class="order-delete-btn" catchtap="deleteOrder" data-id="{{order.id + ''}}">🗑️</view>
+              <view class="feedback-display" wx:if="{{order.feedback}}">
+                <text class="feedback-stars">{{order.feedback.starsText}}</text>
+                <text class="feedback-comment" wx:if="{{order.feedback.comment}}">{{order.feedback.comment}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-hint" wx:else>
+      <text>还没有点单记录</text>
+    </view>
+  </view>
+</view>
+
+<!-- 评价弹窗 -->
+<view class="feedback-overlay" wx:if="{{showFeedbackModal}}">
+  <view class="feedback-backdrop" bindtap="hideFeedback"></view>
+  <view class="feedback-modal">
+    <text class="modal-title">评价</text>
+    <view class="star-rating">
+      <text class="star {{feedbackRating >= 1 ? 'active' : ''}}" catchtap="setRating" data-rating="1">★</text>
+      <text class="star {{feedbackRating >= 2 ? 'active' : ''}}" catchtap="setRating" data-rating="2">★</text>
+      <text class="star {{feedbackRating >= 3 ? 'active' : ''}}" catchtap="setRating" data-rating="3">★</text>
+      <text class="star {{feedbackRating >= 4 ? 'active' : ''}}" catchtap="setRating" data-rating="4">★</text>
+      <text class="star {{feedbackRating >= 5 ? 'active' : ''}}" catchtap="setRating" data-rating="5">★</text>
+    </view>
+    <textarea class="feedback-input" placeholder="说点什么..." value="{{feedbackComment}}" bindinput="onFeedbackInput" />
+    <view class="modal-btns">
+      <view class="btn-secondary" catchtap="hideFeedback">取消</view>
+      <view class="btn-primary" catchtap="submitFeedback">提交</view>
+    </view>
+  </view>
+</view>
+
+<!-- 制作记录弹窗 -->
+<view class="cook-modal-overlay" wx:if="{{showCookModal}}">
+  <view class="feedback-backdrop" bindtap="hideCookModal"></view>
+  <view class="cook-modal">
+    <text class="modal-title">记录制作</text>
+    <textarea class="cook-notes" placeholder="备注（可选）" value="{{cookNotes}}" bindinput="onCookNotesInput" />
+    <view class="modal-btns">
+      <view class="btn-secondary" catchtap="hideCookModal">取消</view>
+      <view class="btn-primary" catchtap="submitCookRecord">确认</view>
+    </view>
+  </view>
+</view>
+
+<view class="toast" wx:if="{{toastVisible}}">{{toastMsg}}</view>

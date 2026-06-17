@@ -1,0 +1,248 @@
+/* pages/management/management.wxss */
+
+.manage-page {
+  min-height: 100vh;
+  background: #FDF8F3;
+  padding: 20rpx 30rpx;
+  padding-bottom: 180rpx;
+}
+
+/* 标题 */
+.manage-header {
+  text-align: center;
+  padding: 20rpx 0 30rpx;
+}
+
+.header-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  display: block;
+}
+
+.header-sub {
+  font-size: 26rpx;
+  color: #b8a99a;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+/* 搜索结果列表 */
+.recipe-list {
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.recipe-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid #f5f0eb;
+}
+
+.recipe-item:last-child {
+  border-bottom: none;
+}
+
+.recipe-thumb {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.recipe-placeholder {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 12rpx;
+  background: #FEF6EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.recipe-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.recipe-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.recipe-meta {
+  font-size: 22rpx;
+  color: #b8a99a;
+}
+
+.recipe-actions {
+  display: flex;
+  gap: 12rpx;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  font-size: 28rpx;
+  padding: 8rpx;
+}
+
+/* 表单 */
+.form-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.form-group {
+  margin-bottom: 24rpx;
+}
+
+.form-row {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.form-label {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #555;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  background: #f5f0eb;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  line-height: 80rpx;
+}
+
+.form-picker {
+  height: 80rpx;
+  background: #f5f0eb;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  line-height: 80rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 动态列表 */
+.dynamic-list {
+  margin-bottom: 12rpx;
+}
+
+.dynamic-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.dynamic-input {
+  flex: 1;
+  height: 72rpx;
+  background: #f5f0eb;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  line-height: 72rpx;
+  box-sizing: border-box;
+}
+
+.remove-btn {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+  font-size: 28rpx;
+}
+
+.step-item {
+  align-items: flex-start;
+}
+
+.step-num {
+  width: 44rpx;
+  height: 44rpx;
+  background: #E07A5F;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 8rpx;
+}
+
+.step-textarea {
+  flex: 1;
+  background: #f5f0eb;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  min-height: 100rpx;
+  box-sizing: border-box;
+}
+
+.add-btn {
+  color: #E07A5F;
+  font-size: 26rpx;
+  padding: 12rpx 0;
+}
+
+.form-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+
+.form-actions .btn-secondary,
+.form-actions .btn-primary {
+  flex: 1;
+  padding: 20rpx 0;
+  font-size: 30rpx;
+}
+
+/* 空状态 */
+.empty-hint {
+  text-align: center;
+  padding: 40rpx;
+  color: #b8a99a;
+  font-size: 26rpx;
+}

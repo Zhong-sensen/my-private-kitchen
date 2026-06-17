@@ -1,0 +1,114 @@
+<!-- pages/management/management.wxml - 管理页 -->
+<view class="manage-page">
+  <!-- 标题 -->
+  <view class="manage-header">
+    <text class="header-title">菜谱管理</text>
+    <text class="header-sub">增删改查，一站式管理</text>
+  </view>
+
+  <!-- 我的菜谱（搜索才显示） -->
+  <view class="section">
+    <text class="section-title">📚 我的菜谱</text>
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索菜谱..." value="{{searchText}}" bindinput="onSearchInput" />
+    </view>
+    <view class="recipe-list" wx:if="{{searchText && filteredRecipes.length > 0}}">
+      <view class="recipe-item" wx:for="{{filteredRecipes}}" wx:key="id">
+        <image class="recipe-thumb" src="{{item.displayImage}}" mode="aspectFill" wx:if="{{item.displayImage}}" />
+        <view class="recipe-placeholder" wx:else>🍽️</view>
+        <view class="recipe-info">
+          <text class="recipe-name">{{item.name}}</text>
+          <text class="recipe-meta">{{item.category}} · {{item.difficulty}} · 做了{{item.completedCount || item.cookedCount || 0}}次</text>
+        </view>
+        <view class="recipe-actions">
+          <view class="action-btn" catchtap="toggleFavorite" data-id="{{item.id}}">
+            <text>{{item.favorite ? '❤️' : '🤍'}}</text>
+          </view>
+          <view class="action-btn" catchtap="editRecipe" data-id="{{item.id}}">✏️</view>
+          <view class="action-btn" catchtap="deleteRecipe" data-id="{{item.id}}">🗑️</view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-hint" wx:if="{{searchText && filteredRecipes.length === 0}}">
+      <text>没有找到菜谱~</text>
+    </view>
+  </view>
+
+  <!-- 添加/编辑表单 -->
+  <view class="section form-section">
+    <text class="section-title">{{editingId ? '✏️ 编辑菜谱' : '➕ 添加新菜谱'}}</text>
+
+    <view class="form-group">
+      <text class="form-label">菜名</text>
+      <input class="form-input" placeholder="给这道菜起个名字" value="{{formData.name}}" bindinput="onInputName" />
+    </view>
+
+    <view class="form-row">
+      <view class="form-group flex-1">
+        <text class="form-label">分类</text>
+        <picker bindchange="onPickCategory" value="{{categoryIndex}}" range="{{categoryNames}}">
+          <view class="form-picker">{{formData.category || '选择分类'}} ▾</view>
+        </picker>
+      </view>
+      <view class="form-group flex-1">
+        <text class="form-label">难度</text>
+        <picker bindchange="onPickDifficulty" value="{{difficultyIndex}}" range="{{difficultyNames}}">
+          <view class="form-picker">{{formData.difficulty || '选择难度'}} ▾</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-row">
+      <view class="form-group flex-1">
+        <text class="form-label">预估时间</text>
+        <input class="form-input" placeholder="30分钟" value="{{formData.time}}" bindinput="onInputTime" />
+      </view>
+      <view class="form-group flex-1">
+        <text class="form-label">价格</text>
+        <input class="form-input" type="digit" placeholder="¥25" value="{{formData.price}}" bindinput="onInputPrice" />
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">🥬 食材</text>
+      <view class="dynamic-list">
+        <view class="dynamic-item" wx:for="{{formData.ingredients}}" wx:key="index">
+          <input class="dynamic-input" placeholder="食材" value="{{item}}" bindinput="onInputIngredient" data-index="{{index}}" />
+          <view class="remove-btn" catchtap="removeIngredient" data-index="{{index}}">✕</view>
+        </view>
+      </view>
+      <view class="add-btn" bindtap="addIngredient">+ 添加食材</view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">🧂 调料</text>
+      <view class="dynamic-list">
+        <view class="dynamic-item" wx:for="{{formData.seasoning}}" wx:key="index">
+          <input class="dynamic-input" placeholder="调料" value="{{item}}" bindinput="onInputSeasoning" data-index="{{index}}" />
+          <view class="remove-btn" catchtap="removeSeasoning" data-index="{{index}}">✕</view>
+        </view>
+      </view>
+      <view class="add-btn" bindtap="addSeasoning">+ 添加调料</view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">👨‍🍳 步骤</text>
+      <view class="dynamic-list">
+        <view class="dynamic-item step-item" wx:for="{{formData.steps}}" wx:key="index">
+          <view class="step-num">{{index + 1}}</view>
+          <textarea class="step-textarea" placeholder="第{{index + 1}}步..." value="{{item}}" bindinput="onInputStep" data-index="{{index}}" auto-height />
+          <view class="remove-btn" catchtap="removeStep" data-index="{{index}}">✕</view>
+        </view>
+      </view>
+      <view class="add-btn" bindtap="addStep">+ 添加步骤</view>
+    </view>
+
+    <view class="form-actions">
+      <view class="btn-secondary" bindtap="resetForm" wx:if="{{editingId}}">取消</view>
+      <view class="btn-primary" bindtap="saveRecipe">保存</view>
+    </view>
+  </view>
+</view>
+
+<view class="toast" wx:if="{{toastVisible}}">{{toastMsg}}</view>

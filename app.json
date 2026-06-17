@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/order/order",
+    "pages/recipe-book/recipe-book",
+    "pages/management/management",
+    "pages/recipe-detail/recipe-detail"
+  ],
+  "pages_backup": [
+    "pages/migration/migration"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FDF8F3",
+    "navigationBarTitleText": "我的私房菜",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FDF8F3"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#E07A5F",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/order/order",
+        "text": "点菜",
+        "iconPath": "images/tab-order.png",
+        "selectedIconPath": "images/tab-order-active.png"
+      },
+      {
+        "pagePath": "pages/recipe-book/recipe-book",
+        "text": "菜谱书",
+        "iconPath": "images/tab-book.png",
+        "selectedIconPath": "images/tab-book-active.png"
+      },
+      {
+        "pagePath": "pages/management/management",
+        "text": "管理",
+        "iconPath": "images/tab-manage.png",
+        "selectedIconPath": "images/tab-manage-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

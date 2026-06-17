@@ -1,0 +1,42 @@
+<!-- pages/migration/migration.wxml -->
+<view class="migration-page">
+  <view class="header">
+    <text class="title">📦 数据迁移工具</text>
+    <text class="subtitle">将296道菜谱上传到云数据库</text>
+  </view>
+
+  <!-- 状态 -->
+  <view class="status-card">
+    <view class="status-row">
+      <text class="status-label">菜谱数据</text>
+      <text class="status-value {{recipeStatus === 'done' ? 'done' : ''}}">{{recipeStatusText}}</text>
+    </view>
+    <view class="progress-bar" wx:if="{{recipeProgress > 0}}">
+      <view class="progress-fill" style="width: {{recipeProgress}}%"></view>
+    </view>
+  </view>
+
+  <!-- 按钮 -->
+  <view class="actions">
+    <view class="btn-primary action-btn {{migrating ? 'disabled' : ''}}" bindtap="linkImages">
+      🖼️ 关联图片到菜谱
+    </view>
+    <view class="btn-secondary action-btn" bindtap="testCloud">🔍 测试云连接</view>
+    <view class="btn-secondary action-btn" bindtap="startMigration">
+      🚀 开始迁移
+    </view>
+    <view class="btn-secondary action-btn" bindtap="reMigrate" style="color:#E07A5F;">
+      🔄 清除云端并重新上传
+    </view>
+  </view>
+
+  <!-- 日志 -->
+  <view class="log-section">
+    <text class="log-title">📋 日志</text>
+    <scroll-view class="log-list" scroll-y>
+      <view class="log-item" wx:for="{{logs}}" wx:key="index">
+        <text>{{item}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,332 @@
+// 内置默认菜谱数据（15道菜，用于首次加载）
+// 后续可通过云数据库扩展到完整296道
+module.exports = [
+  {
+    id: 1,
+    name: '什锦蛋炒饭',
+    category: '炒菜',
+    difficulty: '中等',
+    time: '20分钟',
+    image: '',
+    ingredients: ['三色杂菜（玉米、豌豆、胡萝卜）', '香肠', '鸡蛋', '米饭', '大豆油'],
+    seasoning: ['盐', '油', '生抽'],
+    steps: [
+      '锅中下入75g大豆油，将250g鸡蛋液炒成蛋片；',
+      '下入150g三色杂菜、100g香肠丁，炒出香味；',
+      '再下入1500g米饭、8g盐，翻炒均匀。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 34
+  },
+  {
+    id: 2,
+    name: '包菜炒鸡蛋',
+    category: '炒菜',
+    difficulty: '中等',
+    time: '20分钟',
+    image: '',
+    ingredients: ['圆包菜', '鸡蛋', '胡萝卜', '熟猪油', '大豆油', '蒜子', '生抽', '盐', '鸡精'],
+    seasoning: ['盐', '鸡精', '生抽'],
+    steps: [
+      '下入200g大豆油、600g鸡蛋液，炒成蛋片，出锅备用；',
+      '下入150g熟猪油、60g蒜子，炒出香味；',
+      '下入1200g圆包菜、200g胡萝卜丝、13g盐、10g鸡精、50g生抽，大火翻炒2分钟；再下入鸡蛋片，炒制1分钟出品。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 22
+  },
+  {
+    id: 3,
+    name: '爆炒牛肉',
+    category: '炒菜',
+    difficulty: '中等',
+    time: '25分钟',
+    image: '',
+    ingredients: ['牛肉', '洋葱', '青红椒', '食用油', '蒜', '姜', '生抽', '老抽', '料酒', '淀粉', '盐', '鸡精'],
+    seasoning: ['盐', '鸡精', '生抽'],
+    steps: [
+      '牛肉切片，用料酒、淀粉腌制10分钟；',
+      '热锅下油，将牛肉快速滑炒至变色盛出；',
+      '下蒜姜爆香，加入洋葱、青红椒翻炒；',
+      '再加入牛肉，调味后翻炒均匀。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 38
+  },
+  {
+    id: 4,
+    name: '番茄炒蛋',
+    category: '炒菜',
+    difficulty: '简单',
+    time: '15分钟',
+    image: '',
+    ingredients: ['番茄', '鸡蛋', '葱', '盐', '糖', '食用油'],
+    seasoning: ['盐', '糖'],
+    steps: [
+      '番茄切块，鸡蛋打散；',
+      '热锅下油，先炒鸡蛋盛出；',
+      '再炒番茄，加盐糖调味；',
+      '加入鸡蛋翻炒均匀，撒葱花。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 16
+  },
+  {
+    id: 5,
+    name: '宫保鸡丁',
+    category: '炒菜',
+    difficulty: '中等',
+    time: '25分钟',
+    image: '',
+    ingredients: ['鸡胸肉', '花生米', '干辣椒', '葱', '姜', '蒜', '料酒', '酱油', '糖', '醋', '淀粉', '食用油'],
+    seasoning: ['酱油', '糖', '醋', '盐'],
+    steps: [
+      '鸡胸肉切丁，用料酒、淀粉腌制；',
+      '花生米炸至金黄备用；',
+      '鸡肉滑炒变色盛出；',
+      '干辣椒、葱姜蒜爆香，加入鸡肉和花生米，调味翻炒。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 28
+  },
+  {
+    id: 6,
+    name: '酸辣土豆丝',
+    category: '炒菜',
+    difficulty: '简单',
+    time: '15分钟',
+    image: '',
+    ingredients: ['土豆', '干辣椒', '醋', '盐', '葱', '蒜', '食用油'],
+    seasoning: ['醋', '盐', '干辣椒'],
+    steps: [
+      '土豆切丝，泡水去淀粉；',
+      '热锅下油，干辣椒、蒜爆香；',
+      '下土豆丝大火翻炒；',
+      '加醋、盐调味，炒至断生。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 12
+  },
+  {
+    id: 7,
+    name: '青椒肉丝',
+    category: '炒菜',
+    difficulty: '简单',
+    time: '20分钟',
+    image: '',
+    ingredients: ['猪肉', '青椒', '葱', '姜', '蒜', '料酒', '酱油', '盐', '淀粉', '食用油'],
+    seasoning: ['酱油', '盐'],
+    steps: [
+      '猪肉切丝，用料酒、淀粉腌制；',
+      '青椒切丝备用；',
+      '热锅下油，先炒肉丝变色；',
+      '加入青椒丝翻炒，调味即可。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 20
+  },
+  {
+    id: 8,
+    name: '蒜蓉西兰花',
+    category: '炒菜',
+    difficulty: '简单',
+    time: '15分钟',
+    image: '',
+    ingredients: ['西兰花', '蒜', '盐', '食用油'],
+    seasoning: ['盐', '蒜蓉'],
+    steps: [
+      '西兰花切小朵，焯水备用；',
+      '热锅下油，蒜蓉爆香；',
+      '下西兰花翻炒；',
+      '加盐调味，快速出锅。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 15
+  },
+  {
+    id: 9,
+    name: '红烧茄子',
+    category: '炒菜',
+    difficulty: '简单',
+    time: '20分钟',
+    image: '',
+    ingredients: ['茄子', '葱', '姜', '蒜', '酱油', '糖', '盐', '食用油'],
+    seasoning: ['酱油', '糖', '盐'],
+    steps: [
+      '茄子切块，用盐腌制10分钟；',
+      '热锅下油，煎至茄子软熟；',
+      '加入葱姜蒜、酱油、糖调味；',
+      '加水焖煮5分钟，收汁即可。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 14
+  },
+  {
+    id: 10,
+    name: '麻婆豆腐',
+    category: '炒菜',
+    difficulty: '中等',
+    time: '20分钟',
+    image: '',
+    ingredients: ['豆腐', '猪肉末', '郫县豆瓣酱', '花椒', '葱', '姜', '蒜', '酱油', '盐', '淀粉'],
+    seasoning: ['郫县豆瓣酱', '花椒', '盐'],
+    steps: [
+      '豆腐切块，焯水备用；',
+      '猪肉末炒散，加入豆瓣酱；',
+      '加入豆腐轻轻翻炒；',
+      '加水焖煮，勾芡出锅。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 18
+  },
+  {
+    id: 11,
+    name: '鱼香肉丝',
+    category: '炒菜',
+    difficulty: '中等',
+    time: '25分钟',
+    image: '',
+    ingredients: ['猪里脊', '木耳', '笋', '胡萝卜', '郫县豆瓣酱', '葱', '姜', '蒜', '酱油', '醋', '糖', '淀粉'],
+    seasoning: ['郫县豆瓣酱', '酱油', '醋', '糖'],
+    steps: [
+      '肉切丝，用料酒、淀粉腌制；',
+      '木耳、笋、胡萝卜切丝焯水；',
+      '肉丝滑炒变色盛出；',
+      '调料炒香，加入配菜和肉丝翻炒。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 26
+  },
+  {
+    id: 12,
+    name: '辣椒炒肉',
+    category: '炒菜',
+    difficulty: '简单',
+    time: '20分钟',
+    image: '',
+    ingredients: ['青椒', '猪肉', '蒜', '盐', '酱油', '食用油'],
+    seasoning: ['盐', '酱油'],
+    steps: [
+      '青椒切块，猪肉切片；',
+      '热锅下油，蒜爆香；',
+      '下猪肉片翻炒至变色；',
+      '加入青椒，加盐酱油调味。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 18
+  },
+  {
+    id: 13,
+    name: '蛋炒饭',
+    category: '炒菜',
+    difficulty: '简单',
+    time: '15分钟',
+    image: '',
+    ingredients: ['米饭', '鸡蛋', '葱', '盐', '食用油'],
+    seasoning: ['盐'],
+    steps: [
+      '鸡蛋打散备用；',
+      '热锅下油炒鸡蛋；',
+      '加入米饭翻炒；',
+      '加盐调味，撒葱花。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 12
+  },
+  {
+    id: 14,
+    name: '蒜苔炒肉',
+    category: '炒菜',
+    difficulty: '简单',
+    time: '20分钟',
+    image: '',
+    ingredients: ['蒜苔', '猪肉', '蒜', '盐', '酱油', '食用油'],
+    seasoning: ['盐', '酱油'],
+    steps: [
+      '蒜苔切段，猪肉切片；',
+      '热锅下油，蒜爆香；',
+      '下肉片翻炒；',
+      '加入蒜苔，调味翻炒。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 18
+  },
+  {
+    id: 15,
+    name: '西葫芦炒蛋',
+    category: '炒菜',
+    difficulty: '简单',
+    time: '15分钟',
+    image: '',
+    ingredients: ['西葫芦', '鸡蛋', '蒜', '盐', '食用油'],
+    seasoning: ['盐'],
+    steps: [
+      '西葫芦切片，鸡蛋打散；',
+      '热锅下油，先炒鸡蛋盛出；',
+      '再炒西葫芦；',
+      '加入鸡蛋一起翻炒。'
+    ],
+    cookedCount: 0,
+    completedCount: 0,
+    superbCount: 0,
+    isMastered: false,
+    favorite: false,
+    price: 14
+  }
+]

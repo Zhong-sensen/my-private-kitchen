@@ -1,0 +1,72 @@
+<!-- pages/recipe-detail/recipe-detail.wxml -->
+<view class="detail-page" wx:if="{{recipe}}">
+  <!-- 顶部图片 -->
+  <view class="detail-image-wrapper">
+    <image wx:if="{{recipe.displayImage}}" class="detail-image" src="{{recipe.displayImage}}" mode="aspectFill" />
+    <view class="detail-placeholder" wx:else>
+      <text class="placeholder-emoji">🍽️</text>
+    </view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="detail-body">
+    <text class="detail-name">{{recipe.name}}</text>
+    <view class="detail-tags">
+      <text class="tag">{{recipe.category}}</text>
+      <text class="tag">{{recipe.difficulty}}</text>
+      <text class="tag">⏱ {{recipe.time}}</text>
+      <text class="tag">💰 ¥{{recipe.price}}</text>
+      <text class="tag mastered" wx:if="{{recipe.isMastered}}">拿手菜</text>
+    </view>
+
+    <!-- 食材 -->
+    <view class="detail-section">
+      <text class="section-heading">🥬 食材</text>
+      <view class="ingredient-list">
+        <text class="ingredient-item" wx:for="{{recipe.ingredients}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 调料 -->
+    <view class="detail-section" wx:if="{{recipe.seasoning.length > 0}}">
+      <text class="section-heading">🧂 调料</text>
+      <view class="ingredient-list">
+        <text class="ingredient-item" wx:for="{{recipe.seasoning}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 步骤 -->
+    <view class="detail-section">
+      <text class="section-heading">👨‍🍳 步骤</text>
+      <view class="step-list">
+        <view class="step-item" wx:for="{{recipe.steps}}" wx:key="*this">
+          <view class="step-num">{{index + 1}}</view>
+          <text class="step-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 历史评价 -->
+    <view class="detail-section" wx:if="{{feedbackList.length > 0}}">
+      <text class="section-heading">💬 历史评价</text>
+      <view class="feedback-item" wx:for="{{feedbackList}}" wx:key="orderId">
+        <text class="feedback-stars">{{item.starsText}}</text>
+        <text class="feedback-comment" wx:if="{{item.comment}}">{{item.comment}}</text>
+        <text class="feedback-date">{{item.submittedAt}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="detail-footer">
+    <view class="footer-btn fav-btn {{recipe.favorite ? 'active' : ''}}" bindtap="toggleFavorite">
+      <text>{{recipe.favorite ? '❤️ 已收藏' : '🤍 收藏'}}</text>
+    </view>
+    <view class="footer-btn primary-btn" bindtap="addToCart">
+      <text>🛒 加入购物车</text>
+    </view>
+  </view>
+</view>
+
+<!-- Toast -->
+<view class="toast" wx:if="{{toastVisible}}">{{toastMsg}}</view>
